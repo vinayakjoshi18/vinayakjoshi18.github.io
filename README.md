@@ -50,5 +50,5 @@ Double-click `index.html`, or run this in the folder and open http://localhost:8
 - Dark and light follow the visitor's device until they press the button.
 - Dots that visitors add stay in their own browser and disappear when they reload.
 - The music starts only after someone presses the button.
-- Browsers keep old files for ten minutes. After a big change, raise the number in `?v=2` in `index.html`, so that nobody mixes old and new files.
+- Browsers keep old files for ten minutes. After a big change, raise the number in `?v=3` in `index.html`, so that nobody mixes old and new files.
 - People who ask their device for less motion get the finished graph without the intro.

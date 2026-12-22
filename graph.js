@@ -230,7 +230,7 @@ window.GRAPH = (() => {
   }
 
   // The tour goes through all the pictures. With music it counts in bars, so that every change lands on the beat.
-  const SCENES = ['face', 'line', 'curve', 'over', 'net'], SECONDS = [0, 3.6, 6, 8.6, 11, 14.8], BARS = [0, 2, 4, 6, 8, 12];
+  const SCENES = ['face', 'line', 'curve', 'over', 'net'], SECONDS = [0, 3.6, 6, 8.6, 11, 14.4], BARS = [0, 2, 4, 6, 8, 12];
   function guide(now) {
     if (tour.music && SOUND.playing()) tour.start = now - SOUND.position() * 1000;
     const at = (now - tour.start) / 1000 / (tour.music ? SOUND.BAR : 1), marks = tour.music ? BARS : SECONDS;
@@ -366,7 +366,7 @@ window.GRAPH = (() => {
   }
 
   function network(now) {
-    const small = view.phone ? 1.05 : 1.25 * cloud, hurry = (1 + beat * 2) / 60;
+    const small = view.phone ? 1.05 : 1.25 * cloud, hurry = (1 + beat * 2) / 54;
     for (let d = 0; d < count; d++) {
       if (!layer[d]) {
         const m = circles[home[d]], far = Math.max(0, radius(m, plot) * squeeze - 1.4) * pace[d], angle = phase[d] + now / 2600;
