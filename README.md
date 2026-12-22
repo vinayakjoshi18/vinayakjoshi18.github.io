@@ -44,11 +44,17 @@ Double-click `index.html`, or run this in the folder and open http://localhost:8
 - The training is real and starts from fixed random weights, so everyone sees the same result.
 - To choose which dots are hidden, use `hidden: true` in `content.js`.
 
+## The start screen
+
+Browsers only allow music after a click. So the site first asks: play with sound, or skip to the site. Whoever doesn't choose gets the intro without sound after a few seconds. The name, the text and the links are there from the start.
+
+To change the words or the seconds, use `start` in `content.js`. `seconds: 0` switches the start screen off.
+
 ## Good to know
 
 - A link that ends in `#site` skips the intro: https://vinayakjoshi18.github.io/#site. Use it in job applications.
 - Dark and light follow the visitor's device until they press the button.
 - Dots that visitors add stay in their own browser and disappear when they reload.
 - The music starts only after someone presses the button.
-- Browsers keep old files for ten minutes. After a big change, raise the number in `?v=3` in `index.html`, so that nobody mixes old and new files.
+- Browsers keep old files for ten minutes. After a big change, raise the number in `?v=5` in `index.html`, so that nobody mixes old and new files.
 - People who ask their device for less motion get the finished graph without the intro.

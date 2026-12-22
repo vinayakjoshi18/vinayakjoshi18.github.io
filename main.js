@@ -25,18 +25,34 @@
   function openTrain(music) {
     if (clock.page === TRAIN) return;
     hold(false);
-    const from = clock.page && GRAPH.places(), skipped = document.activeElement === $('skip');
+    const from = clock.page && GRAPH.places(), skipped = [$('skip'), $('straight')].includes(document.activeElement);
     show(TRAIN);
     TRAIN.arrive(from, music);
     resize();
     mark('train');
     if (skipped) document.querySelector('[data-view=train]').focus(); // the Skip button is gone, so the keyboard needs a new place
   }
-  function intro(music) {
+  function intro(music, point) {
     hold(false);
     show(GRAPH, true);
     resize();
-    GRAPH.tour(() => openTrain(music), music);
+    GRAPH.tour(() => openTrain(music), music, point);
+  }
+  // The start screen: with sound, straight to the site, or wait a moment for the intro without sound.
+  function ask() {
+    show(GRAPH, true);
+    document.body.classList.add('asking');
+    resize();
+    GRAPH.wait({
+      seconds: CONTENT.start.seconds,
+      held: () => $('start').querySelector('button:hover, button:focus-visible'),
+      tell: left => ($('count').textContent = CONTENT.start.wait.replace('{n}', left)),
+      begin: point => intro(false, point || middle($('enter')))
+    });
+  }
+  function middle(element) {
+    const { left, top, width, height } = element.getBoundingClientRect();
+    return { x: left + width / 2, y: top + height / 2 };
   }
   GRAPH.onTakeOver = () => show(GRAPH);
 
@@ -60,7 +76,10 @@
   addEventListener('resize', resize);
 
   let meter;
-  $('sound').addEventListener('click', () => {
+  $('sound').addEventListener('click', () => switchSound());
+  $('enter').addEventListener('click', () => switchSound(middle($('enter'))));
+  $('straight').addEventListener('click', () => openTrain());
+  function switchSound(point) {
     const on = SOUND.toggle(), bars = $('sound').querySelectorAll('i b');
     $('sound').classList.toggle('on', on);
     clearInterval(meter);
@@ -72,13 +91,15 @@
       SOUND.levels().forEach((v, i) => (bars[i].style.transform = `scaleY(${Math.max(0.15, Math.min(1, v))})`));
     }, 70);
     if (clock.page === TRAIN) TRAIN.retrain();
-    else intro(true); // with music, the intro starts again and every picture changes on the beat
-  });
+    else intro(true, point); // with music, the intro starts again and every picture changes on the beat
+  }
   SOUND.onBeat = strength => clock.page && !clock.held && clock.page.beat(strength);
 
   // ---------- words: everything comes from content.js. index.html holds a copy for search engines.
   $('name').textContent = CONTENT.name;
   $('intro').textContent = CONTENT.intro;
+  $('enter').lastChild.textContent = CONTENT.start.play;
+  $('straight').textContent = CONTENT.start.skip;
   for (const id of ['resume', 'linkedin', 'github', 'x']) $(id).href = CONTENT.links[id];
   $('email').href = $('contact').href = 'mailto:' + CONTENT.email;
   if (CONTENT.links.blog) $('blog').replaceWith(Object.assign(document.createElement('a'), { href: CONTENT.links.blog, textContent: 'Blog' }));
@@ -98,6 +119,7 @@
   // ---------- go: the drawing needs the font, so wait for that first
   Promise.all([document.fonts.load('600 20px Host'), document.fonts.load('400 14px Host')]).finally(() => {
     if (calm || location.hash === '#site') openTrain();
+    else if (CONTENT.start.seconds) ask();
     else intro();
     start();
   });

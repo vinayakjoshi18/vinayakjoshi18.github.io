@@ -229,6 +229,7 @@ window.TRAIN = (() => {
         const u = glide(clamp((age - delay[d]) / 1250, 0, 1));
         x = flight.x[d] + (x - flight.x[d]) * u;
         y = flight.y[d] + (y - flight.y[d]) * u;
+        r = flight.r[d] + (r - flight.r[d]) * u;
       } else if (far) {
         if (!calm) y += Math.sin(now / 900 + phase[d]) * Math.min(2, far * 0.06);
         if (x < frame.left || x > frame.right || y < frame.top || y > frame.bottom) continue;

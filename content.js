@@ -30,6 +30,10 @@ window.CONTENT = {
     blog: '' // add the address here when the blog is live, and the "(soon)" goes away
   },
 
+  // The short start screen. Browsers only allow music after a click, so this lets people hear the opening from the first second.
+  // Whoever doesn't choose gets the intro without sound. Set "seconds" to 0 to switch the start screen off.
+  start: { seconds: 4, play: 'Play with sound', skip: 'Skip to the site', wait: 'Starts without sound in {n}' },
+
   axis: 'Further from my comfort zone',
   hint: 'to add your own point', // shown as "Click to add..." or "Tap to add..."
   columns: ['Studied', 'Worked, on stage', 'Built', 'Next'], // the Network view

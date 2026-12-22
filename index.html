@@ -49,17 +49,17 @@
         show();
       })();
     </script>
-    <!-- ?v=3 makes sure that nobody mixes these files with older ones from their browser's memory -->
-    <link rel="stylesheet" href="style.css?v=3">
-    <script src="content.js?v=3" defer></script>
-    <script src="points.js?v=3" defer></script>
-    <script src="dots.js?v=3" defer></script>
-    <script src="sound.js?v=3" defer></script>
-    <script src="brain.js?v=3" defer></script>
-    <script src="shared.js?v=3" defer></script>
-    <script src="graph.js?v=3" defer></script>
-    <script src="train.js?v=3" defer></script>
-    <script src="main.js?v=3" defer></script>
+    <!-- ?v=5 makes sure that nobody mixes these files with older ones from their browser's memory -->
+    <link rel="stylesheet" href="style.css?v=5">
+    <script src="content.js?v=5" defer></script>
+    <script src="points.js?v=5" defer></script>
+    <script src="dots.js?v=5" defer></script>
+    <script src="sound.js?v=5" defer></script>
+    <script src="brain.js?v=5" defer></script>
+    <script src="shared.js?v=5" defer></script>
+    <script src="graph.js?v=5" defer></script>
+    <script src="train.js?v=5" defer></script>
+    <script src="main.js?v=5" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -78,7 +78,7 @@
       <style>
         html, body { height: auto; overflow: auto; }
         body { display: block; max-width: 44em; padding: 2rem; }
-        canvas, #views, #tools, #caption, #trainer, #controls, #card { display: none !important; }
+        canvas, #views, #tools, #caption, #start, #trainer, #controls, #card { display: none !important; }
         #links { flex-wrap: wrap; padding: 0 0 3rem; }
         #about { display: block; margin: 0; padding: 0; border: 0; }
         #intro { margin: 1.25rem 0 1.5rem; }
@@ -90,7 +90,12 @@
       </style>
     </noscript>
   </head>
-  <body class="graph intro">
+  <body class="graph intro asking loading">
+    <section id="start" aria-label="Start">
+      <button type="button" id="enter"><i class="bars" aria-hidden="true"><b></b><b></b><b></b></i><span>Play with sound</span></button>
+      <button type="button" id="straight">Skip to the site</button>
+      <p id="count"></p>
+    </section>
     <canvas id="dots" aria-hidden="true"></canvas>
     <canvas id="graph" tabindex="0" role="application" aria-label="Graph of Vinayak Joshi’s studies and work. Left to right is time. Higher means further from his comfort zone. Use the arrow keys to move between the dots."></canvas>
     <canvas id="train" tabindex="0" role="application" aria-label="The same graph, with a small neural network that learns the line. Use the arrow keys to move between the dots and the neurons, and Enter to switch a neuron off or on."></canvas>
@@ -115,7 +120,7 @@
     <section id="tools" aria-label="Colours and sound">
       <button type="button" id="theme" class="either"><span class="if-light">Dark</span><span class="if-dark">Light</span></button>
       <button type="button" id="sound">
-        <i aria-hidden="true"><b></b><b></b><b></b></i><span class="either"><span class="if-off">Play sound</span><span class="if-on">Mute sound</span></span>
+        <i class="bars" aria-hidden="true"><b></b><b></b><b></b></i><span class="either"><span class="if-off">Play sound</span><span class="if-on">Mute sound</span></span>
       </button>
     </section>
     <div id="caption">

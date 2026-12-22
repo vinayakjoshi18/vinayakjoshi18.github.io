@@ -31,7 +31,9 @@ window.GRAPH = (() => {
   const chance = random(7);
   const DROPS = [[0.16, 0.3, 0], [0.8, 0.34, 0.12], [0.3, 0.82, 0.2], [0.7, 0.8, 0.05], [0.5, 0.05, 0.3]]; // the picture blooms from here
   const wide = innerWidth < 700 ? 3.4 : 2.1;
+  let from = null; // after the start screen, it blooms from the button instead
   function bloomTime(x, y) {
+    if (from) return 0.1 + 0.8 * Math.sqrt(((x - from.x) * wide) ** 2 + (y - from.y) ** 2);
     let first = 9;
     for (const [a, b, late] of DROPS) first = Math.min(first, late + Math.sqrt(((x - a) * wide) ** 2 + (y - b) ** 2));
     return first;
@@ -46,7 +48,6 @@ window.GRAPH = (() => {
       land.push(d);
       phase[d] = chance();
       pace[d] = 0.05 + chance() * 0.07;
-      bloom[d] = bloomTime(x, y) + waves(x * 9, y * 5) * 0.13;
       depth[d] = l > 5 ? -13 : l === 5 ? -7 : l > 2 ? -5 : -3 - 5 * (y - 0.5);
     } else {
       let along = x * 2.6 - 0.8 + bell(chance) * 0.16;
@@ -56,7 +57,15 @@ window.GRAPH = (() => {
       home[d] = mine++ % circles.length;
       phase[d] = chance() * 6.283;
       pace[d] = Math.sqrt(chance());
-      bloom[d] = 0.42 + (1 - y) * 0.42 + waves(x * 9, y * 5) * 0.08;
+    }
+  }
+
+  function setBloom(point) {
+    from = point;
+    for (let d = 0; d < count; d++) {
+      const x = points.x[d], y = points.y[d];
+      if (layer[d]) bloom[d] = bloomTime(x, y) + waves(x * 9, y * 5) * 0.13;
+      else bloom[d] = (from ? bloomTime(x, y) * 0.8 : 0.42 + (1 - y) * 0.42) + waves(x * 9, y * 5) * 0.08;
     }
   }
 
@@ -181,6 +190,7 @@ window.GRAPH = (() => {
       clear: phone ? stage.top + 26 : stage.top + 25 // the landscape fades out below the words at the top
     };
     layoutNetwork();
+    $('start').style.top = Math.min(photo.y + photo.h * 0.7, stage.bottom - 70) * view.zoom + 'px'; // the start screen sits where my shirt will be
 
     const busy = [{ x: X(plot, RIGHT) - 24, y: Y(plot, trend(0.97)) - 46, w: 56, h: 96, weight: 2 }]; // the end of the line
     if (!phone) busy.push({ x: plot.right - 300, y: plot.top - 46, w: 320, h: 28, weight: 3 });
@@ -210,10 +220,13 @@ window.GRAPH = (() => {
     });
   }
 
+  setBloom(null);
+
   // ---------- time
   let mode = 'face', changed = 0, born = 0; // the picture we are in, when it began, and when the portrait began to bloom
   let face = 1, net = 0, drawn = 0; // from 0 to 1: how much we are in the portrait and the network, and how much of the line is drawn
   let tour = null, arrived = -9e9, beat = 0, drift = 0, picked = null, near = null, mouseX = -999, mouseY = -999;
+  let waiting = null, asleep = 0; // the start screen, and how big the dots of the landscape already are while it is open
   const ripples = [];
   let nextRipple = 0, rippleX = 0, rippleY = 0;
 
@@ -245,8 +258,18 @@ window.GRAPH = (() => {
     if (tour.music) SOUND.change(SCENES[scene(at + 0.12)] || 'curve'); // the music needs a moment to get ready
   }
 
+  // The start screen: the landscape sleeps and leaves a hole in the shape of me. After a few seconds the intro starts by itself.
+  function countDown(now) {
+    asleep += (0.46 - asleep) * 0.05;
+    if (waiting.held()) waiting.end = Math.min(waiting.latest, waiting.end + 1000 / 60); // someone is about to press a button
+    const left = Math.max(0, Math.ceil((waiting.end - now) / 1000));
+    if (!left) waiting.begin(null);
+    else if (left !== waiting.left) waiting.tell((waiting.left = left));
+  }
+
   function step(now) {
     beat *= 0.88;
+    if (waiting) countDown(now);
     if (tour) guide(now);
     if (clock.page !== api) return;
     const inFace = mode === 'face', inNet = mode === 'net', since = now - changed;
@@ -299,7 +322,7 @@ window.GRAPH = (() => {
   }
 
   function portrait(now) {
-    const grow = Math.min(1, (now - born) / 2000), { dark } = colours(), { grid, fine } = points;
+    const grow = waiting ? 0 : Math.min(1, (now - born) / 2000), { dark } = colours(), { grid, fine } = points;
     const mySize = (photo.w / grid.body) * 0.56, faceSize = (photo.w / grid.face) * 0.56, landSize = (photo.w / grid.land) * 0.52;
     const mouse = mouseX > -900, push = mouse ? 1.5 : 0, soft = grow < 1 ? 0.4 : 0.08, sway = view.phone ? 0.5 : 1;
     drift += ((mouse ? (mouseX / view.w - 0.5) * 2 : Math.sin(now / 2600) * 0.6) - drift) * 0.05;
@@ -320,6 +343,9 @@ window.GRAPH = (() => {
           const v = dark ? Math.max(0, 1.12 - size[d] * 1.05) : size[d];
           if (v >= 0.12) r = v * (d < fine ? mySize : faceSize) * open;
         } else {
+          const swell = open < 1 ? 1 + (1 - open) * 0.5 * waves(points.x[d] * 9 - now / 1100, points.y[d] * 6) : 1; // it breathes while it sleeps
+          const least = points.y[d] > 0.985 ? 0 : asleep; // the lowest row would leave loose dots in the empty shape
+          open = least * swell + (1 - least) * open;
           r = size[d] * landSize * open;
           if (!calm && l < 3) r = water(d, x, y, r, now, landSize * 1.02 * Math.min(1, open));
           else if (!calm && l > 5) r *= 1 + 0.42 * waves(points.x[d] * 7 - now / 5200, points.y[d] * 6);
@@ -542,6 +568,7 @@ window.GRAPH = (() => {
   // a click or a tap. A swipe is neither, so nobody adds a point by trying to scroll.
   canvas.addEventListener('click', e => {
     const x = e.clientX / view.zoom, y = e.clientY / view.zoom, m = under(x, y);
+    if (waiting) return waiting.begin({ x: e.clientX, y: e.clientY });
     takeOver();
     if (m) {
       SOUND.ping(m.y);
@@ -568,7 +595,7 @@ window.GRAPH = (() => {
     pick(m);
   });
   function takeOver() {
-    tour = null;
+    tour = waiting = null;
     api.onTakeOver();
   }
 
@@ -576,11 +603,21 @@ window.GRAPH = (() => {
     step, draw, resize,
     onTakeOver() {}, // main.js wants to know when a visitor takes over from the tour
     show(kind) {
-      tour = null;
+      tour = waiting = null;
       show(kind);
     },
-    // go through all the pictures, then call "done"
-    tour(done, music) {
+    // show the start screen until someone chooses or the time is over
+    wait({ seconds, held, tell: count, begin }) {
+      const end = clock.now + seconds * 1000;
+      waiting = { end, latest: end + 5000, left: null, held, tell: count, begin };
+      asleep = 0;
+      show('face');
+    },
+    // go through all the pictures, then call "done". "point": where on the screen the portrait starts to bloom
+    tour(done, music, point) {
+      setBloom(point ? { x: (point.x / view.zoom - photo.x) / photo.w, y: (point.y / view.zoom - photo.y) / photo.h } : null);
+      if (!point) asleep = 0;
+      waiting = null;
       tour = { start: clock.now, music, done };
       born = clock.now;
       fitted = {};
@@ -601,7 +638,7 @@ window.GRAPH = (() => {
     },
     close: () => pick(null),
     leave() {
-      tour = null;
+      tour = waiting = null;
       pick(null);
       mouseX = -999;
       near = null;
