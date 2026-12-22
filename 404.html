@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Page not found | Vinayak Joshi</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+    <script>
+      // dark or light, as on the main page
+      (() => {
+        let choice = null;
+        try {
+          choice = localStorage.getItem('theme');
+        } catch (e) {}
+        if (choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.className = 'dark';
+      })();
+    </script>
+    <style>
+      @font-face {
+        font-family: Host;
+        src: url(/host-grotesk.woff2) format('woff2');
+        font-weight: 300 800;
+        font-display: swap;
+      }
+      :root { --ground: #ffffff; --ink: #0c1b4d; --grey: #5a668c; --blue: #2d62f0; }
+      :root.dark { --ground: #081131; --ink: #f1f5ff; --grey: #a3b0d6; --blue: #6c95ff; }
+      body {
+        display: grid;
+        align-content: center;
+        gap: 2rem;
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0 auto;
+        max-width: 60rem;
+        padding: 2rem clamp(1.125rem, 4vw, 2rem);
+        background: var(--ground);
+        color: var(--ink);
+        font: 400 1.125rem/1.42 Host, Arial, sans-serif;
+      }
+      :root { background: var(--ground); }
+      svg { display: block; width: 100%; height: auto; }
+      svg text { fill: var(--ink); font: 500 14px Host, Arial, sans-serif; }
+      @media (max-width: 600px) {
+        svg text { font-size: 22px; }
+      }
+      h1 { margin: 0; font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 500; line-height: 0.96; letter-spacing: -0.045em; }
+      p { margin: 0.9rem 0 1.5rem; }
+      a { display: inline-block; padding: 0.6875rem 1.125rem 0.75rem; border: 1px solid; color: inherit; font-weight: 500; text-decoration: none; }
+      a:hover { background: var(--ink); color: var(--ground); }
+      a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <svg viewBox="0 0 700 300" role="img" aria-label="A graph where every point is close to the line, except one: this page.">
+        <circle cx="140" cy="231" r="2" fill="#A79AF6"/><circle cx="435" cy="103" r="2" fill="#A79AF6"/><circle cx="215" cy="224" r="1.6" fill="#7E8DF2"/><circle cx="365" cy="127" r="2" fill="#17976A"/><circle cx="132" cy="252" r="2" fill="#A79AF6"/>
+        <circle cx="163" cy="257" r="2.4" fill="#6CCB8E"/><circle cx="24" cy="265" r="3.4" fill="#7E8DF2"/><circle cx="412" cy="122" r="2.4" fill="#6CCB8E"/><circle cx="416" cy="120" r="3.4" fill="#4C93FF"/><circle cx="347" cy="155" r="2" fill="#17976A"/>
+        <circle cx="157" cy="227" r="3.4" fill="#A79AF6"/><circle cx="399" cy="104" r="2" fill="#6CCB8E"/><circle cx="373" cy="111" r="3.4" fill="#2D62F0"/><circle cx="345" cy="182" r="3.4" fill="#4C93FF"/><circle cx="343" cy="145" r="2.4" fill="#17976A"/>
+        <circle cx="635" cy="102" r="3.4" fill="#19B3BF"/><circle cx="670" cy="107" r="1.6" fill="#A79AF6"/><circle cx="284" cy="201" r="3.4" fill="#4C93FF"/><circle cx="274" cy="205" r="2.4" fill="#4C93FF"/><circle cx="241" cy="225" r="2.4" fill="#4C93FF"/>
+        <circle cx="306" cy="147" r="3.4" fill="#4C93FF"/><circle cx="527" cy="67" r="3.4" fill="#19B3BF"/><circle cx="360" cy="114" r="1.6" fill="#19B3BF"/><circle cx="527" cy="103" r="2.4" fill="#FF8DB4"/><circle cx="510" cy="84" r="3.4" fill="#4C93FF"/>
+        <circle cx="169" cy="237" r="2" fill="#7E8DF2"/><circle cx="502" cy="112" r="1.6" fill="#7E8DF2"/><circle cx="521" cy="121" r="2" fill="#4C93FF"/><circle cx="634" cy="91" r="2" fill="#4C93FF"/><circle cx="632" cy="102" r="1.6" fill="#7E8DF2"/>
+        <circle cx="63" cy="236" r="2.4" fill="#4C93FF"/><circle cx="282" cy="204" r="3.4" fill="#FF8DB4"/><circle cx="509" cy="118" r="3.4" fill="#19B3BF"/><circle cx="393" cy="129" r="3.4" fill="#6CCB8E"/><circle cx="79" cy="246" r="3.4" fill="#2D62F0"/>
+        <circle cx="91" cy="274" r="2.4" fill="#6CCB8E"/><circle cx="534" cy="86" r="1.6" fill="#17976A"/><circle cx="488" cy="106" r="3.4" fill="#7E8DF2"/><circle cx="127" cy="256" r="2.4" fill="#A79AF6"/><circle cx="370" cy="134" r="3.4" fill="#FF8DB4"/>
+        <circle cx="467" cy="113" r="2" fill="#17976A"/><circle cx="32" cy="250" r="3.4" fill="#7E8DF2"/><circle cx="491" cy="99" r="2" fill="#4C93FF"/><circle cx="491" cy="107" r="2.4" fill="#19B3BF"/><circle cx="644" cy="94" r="2.4" fill="#19B3BF"/>
+        <circle cx="368" cy="174" r="2" fill="#6CCB8E"/><circle cx="294" cy="195" r="2.4" fill="#A79AF6"/><circle cx="60" cy="230" r="2.4" fill="#19B3BF"/><circle cx="424" cy="103" r="2.4" fill="#19B3BF"/><circle cx="440" cy="71" r="1.6" fill="#4C93FF"/>
+        <circle cx="660" cy="79" r="2.4" fill="#17976A"/><circle cx="144" cy="269" r="2" fill="#19B3BF"/><circle cx="320" cy="168" r="2" fill="#A79AF6"/><circle cx="75" cy="242" r="2" fill="#17976A"/><circle cx="521" cy="87" r="2.4" fill="#6CCB8E"/>
+        <circle cx="306" cy="178" r="2.4" fill="#6CCB8E"/><circle cx="611" cy="115" r="2.4" fill="#17976A"/><circle cx="43" cy="245" r="2" fill="#FF8DB4"/><circle cx="64" cy="244" r="3.4" fill="#6CCB8E"/><circle cx="250" cy="195" r="1.6" fill="#7E8DF2"/>
+        <circle cx="120" cy="256" r="2.4" fill="#19B3BF"/><circle cx="304" cy="180" r="2" fill="#17976A"/><circle cx="644" cy="142" r="2" fill="#7E8DF2"/><circle cx="557" cy="118" r="2" fill="#7E8DF2"/><circle cx="642" cy="120" r="1.6" fill="#17976A"/>
+        <circle cx="462" cy="115" r="2.4" fill="#7E8DF2"/><circle cx="582" cy="82" r="2.4" fill="#6CCB8E"/><circle cx="208" cy="172" r="2.4" fill="#FF8DB4"/><circle cx="296" cy="224" r="1.6" fill="#6CCB8E"/><circle cx="327" cy="131" r="3.4" fill="#7E8DF2"/>
+        <circle cx="172" cy="190" r="2.4" fill="#17976A"/><circle cx="335" cy="146" r="2.4" fill="#6CCB8E"/><circle cx="628" cy="143" r="3.4" fill="#6CCB8E"/><circle cx="147" cy="207" r="2" fill="#FF8DB4"/><circle cx="50" cy="235" r="1.6" fill="#7E8DF2"/>
+        <circle cx="56" cy="259" r="1.6" fill="#FF8DB4"/><circle cx="598" cy="61" r="2.4" fill="#A79AF6"/><circle cx="248" cy="104" r="3.4" fill="#6CCB8E"/><circle cx="380" cy="100" r="2" fill="#2D62F0"/><circle cx="168" cy="234" r="3.4" fill="#7E8DF2"/>
+        <circle cx="552" cy="77" r="3.4" fill="#7E8DF2"/><circle cx="467" cy="96" r="2.4" fill="#4C93FF"/><circle cx="206" cy="211" r="1.6" fill="#7E8DF2"/><circle cx="33" cy="263" r="2" fill="#7E8DF2"/><circle cx="391" cy="110" r="3.4" fill="#2D62F0"/>
+        <circle cx="330" cy="144" r="2" fill="#2D62F0"/><circle cx="216" cy="232" r="2.4" fill="#17976A"/><circle cx="601" cy="86" r="1.6" fill="#FF8DB4"/><circle cx="226" cy="215" r="2.4" fill="#17976A"/><circle cx="498" cy="152" r="2" fill="#4C93FF"/>
+        <circle cx="621" cy="61" r="1.6" fill="#19B3BF"/><circle cx="383" cy="178" r="1.6" fill="#4C93FF"/><circle cx="572" cy="100" r="2" fill="#FF8DB4"/><circle cx="288" cy="153" r="3.4" fill="#FF8DB4"/><circle cx="664" cy="114" r="3.4" fill="#17976A"/>
+        <circle cx="347" cy="128" r="3.4" fill="#19B3BF"/><circle cx="293" cy="119" r="1.6" fill="#6CCB8E"/><circle cx="123" cy="222" r="2.4" fill="#4C93FF"/><circle cx="451" cy="69" r="2.4" fill="#2D62F0"/><circle cx="38" cy="252" r="2.4" fill="#7E8DF2"/>
+        <circle cx="197" cy="216" r="2.4" fill="#A79AF6"/><circle cx="658" cy="99" r="2.4" fill="#2D62F0"/><circle cx="61" cy="269" r="3.4" fill="#2D62F0"/><circle cx="673" cy="79" r="2.4" fill="#17976A"/><circle cx="389" cy="166" r="1.6" fill="#A79AF6"/>
+        <circle cx="441" cy="87" r="3.4" fill="#2D62F0"/><circle cx="199" cy="251" r="2" fill="#19B3BF"/><circle cx="228" cy="224" r="3.4" fill="#4C93FF"/><circle cx="145" cy="247" r="2" fill="#A79AF6"/>
+      <path d="M20 247.7 L33 249.2 L46 250.4 L60 251.2 L73 251.4 L86 251.1 L99 250.1 L112 248.4 L126 245.9 L139 242.8 L152 238.9 L165 234.4 L178 229.2 L192 223.4 L205 217.1 L218 210.4 L231 203.4 L244 196.1 L258 188.7 L271 181.4 L284 174.1 L297 167.0 L310 160.3 L324 153.9 L337 148.0 L350 142.7 L363 137.9 L376 133.6 L390 130.0 L403 126.9 L416 124.3 L429 122.1 L442 120.4 L456 118.9 L469 117.6 L482 116.5 L495 115.4 L508 114.2 L522 112.8 L535 111.3 L548 109.6 L561 107.5 L574 105.2 L588 102.6 L601 99.7 L614 96.7 L627 93.4 L640 90.1 L654 86.7 L667 83.4 L680 80.2" fill="none" stroke="var(--ground)" stroke-width="8"/>
+      <path d="M20 247.7 L33 249.2 L46 250.4 L60 251.2 L73 251.4 L86 251.1 L99 250.1 L112 248.4 L126 245.9 L139 242.8 L152 238.9 L165 234.4 L178 229.2 L192 223.4 L205 217.1 L218 210.4 L231 203.4 L244 196.1 L258 188.7 L271 181.4 L284 174.1 L297 167.0 L310 160.3 L324 153.9 L337 148.0 L350 142.7 L363 137.9 L376 133.6 L390 130.0 L403 126.9 L416 124.3 L429 122.1 L442 120.4 L456 118.9 L469 117.6 L482 116.5 L495 115.4 L508 114.2 L522 112.8 L535 111.3 L548 109.6 L561 107.5 L574 105.2 L588 102.6 L601 99.7 L614 96.7 L627 93.4 L640 90.1 L654 86.7 L667 83.4 L680 80.2" fill="none" stroke="var(--ink)" stroke-width="3.4"/>
+      <circle cx="560" cy="246" r="9" fill="var(--ground)" stroke="var(--blue)" stroke-width="2.5"/>
+      <text x="560" y="281" text-anchor="middle">You are here</text>
+    </svg>
+    <main>
+      <h1>This page is an outlier.</h1>
+      <p>There is nothing at this address.</p>
+      <a href="/">Back to the graph</a>
+    </main>
+  </body>
+</html>

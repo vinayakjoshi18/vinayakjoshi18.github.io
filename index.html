@@ -1,72 +1,192 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Vinayak Joshi | AI, software and product</title>
-<meta name="description" content="I build AI products. Master's student in computer science at TU Darmstadt, two years at Deloitte. Looking for a Werkstudent role or internship in AI, ML, software or product.">
-<link rel="canonical" href="https://vinayakjoshi18.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://vinayakjoshi18.github.io/">
-<meta property="og:title" content="Vinayak Joshi: my life as one graph">
-<meta property="og:description" content="I build AI products. Looking for a Werkstudent role or internship in AI, ML, software or product.">
-<meta property="og:image" content="https://vinayakjoshi18.github.io/img/share.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vinayak Joshi in front of Lake Geneva, drawn in thousands of coloured dots.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Vinayak Joshi: my life as one graph">
-<meta name="twitter:description" content="I build AI products. Looking for a Werkstudent role or internship in AI, ML, software or product.">
-<meta name="twitter:image" content="https://vinayakjoshi18.github.io/img/share.jpg">
-<meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="img/icon.png">
-<link rel="stylesheet" href="style.css">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Vinayak Joshi","url":"https://vinayakjoshi18.github.io/","email":"mailto:vinayakjoshi2001@gmail.com","description":"AI product builder and master's student in computer science at TU Darmstadt.","affiliation":{"@type":"CollegeOrUniversity","name":"TU Darmstadt"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Bennett University"},"sameAs":["https://linkedin.com/in/vinayakjoshi18","https://github.com/vinayakjoshi18"]}
-</script>
-<noscript><style>html,body{overflow:auto;height:auto}body{display:block;padding:32px;max-width:44em}canvas,#model,#stage,#tools,#log,#card{display:none}nav{padding:0;margin-bottom:48px;flex-wrap:wrap}#foot{border:0;display:block;margin:0;padding:0}#foot #intro{margin:20px 0 24px}#cta{display:inline-block}.vh{position:static;width:auto;height:auto;clip-path:none;white-space:normal}h2{font-size:20px;margin:40px 0 8px}ul{margin:0;padding-left:20px}li{margin:6px 0}</style></noscript>
-</head>
-<body>
-<canvas id="c" tabindex="0" role="application" aria-label="Graph of Vinayak Joshi's studies and work. Left to right is time. Higher means further from his comfort zone. Use the arrow keys to move between the dots."></canvas>
-<div id="model" role="group" aria-label="View"><button data-m="face">Portrait</button><button data-m="line">Line</button><button data-m="curve">Curve</button><button data-m="over">Overfit</button><button data-m="net">Network</button><button id="pp" aria-label="Pause"><i></i></button></div>
-<nav aria-label="Links"><a id="resume" target="_blank" rel="noopener" href="Vinayak_Joshi_Resume.pdf">Resume</a><a id="linkedin" target="_blank" rel="noopener" href="https://linkedin.com/in/vinayakjoshi18">LinkedIn</a><a id="github" target="_blank" rel="noopener" href="https://github.com/vinayakjoshi18">GitHub</a><a id="email" href="mailto:vinayakjoshi2001@gmail.com">Email</a><span id="blog">Blog (soon)</span><div id="tools"><button id="dark">Dark</button><button id="snd" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Play sound</span></button></div></nav>
-<div id="stage"></div>
-<main id="foot"><h1 id="name">Vinayak Joshi</h1><p id="intro">I build AI products. I'm doing my master's in computer science at TU Darmstadt, after two years at Deloitte. I'm looking for a Werkstudent role or internship in AI, ML, software or product.</p><a id="cta" href="mailto:vinayakjoshi2001@gmail.com">Get in touch</a></main>
-<section id="text" class="vh" aria-label="My story as text">
-<h2>Studies</h2><ul>
-<li>EPFL. Exchange semester. Lausanne, Switzerland, spring 2026, on an Erasmus+ merit scholarship.</li>
-<li>TU Darmstadt. Master's in Computer Science, now. I moved to Germany for it in October 2024.</li>
-<li>Bennett University. Bachelor of Engineering, Computer Science. Near New Delhi, 2019 to 2023.</li></ul>
-<h2>Work</h2><ul>
-<li>Küchentakt. My startup, 2026. Co-founder, August to November 2026. We forecast demand for large kitchens, to cut food waste and costs.</li>
-<li>Teaching assistant. UKP Lab, TU Darmstadt, 2025 to 2026. Introduction to Large Language Models, for 800+ students.</li>
-<li>Graduate researcher. TU Darmstadt, 2025 to 2026. Applied LLM systems, Chair of Technology and Innovation Management.</li>
-<li>Deloitte. Data science, 2022 to 2024. Audit Innovation Centre, New Delhi. Joined as an intern, left as Senior Executive in data science. Led a team of 7.</li>
-<li>LG Electronics. 2021. Data science intern.</li></ul>
-<h2>On stage</h2><ul>
-<li>Taught improv in Kanpur. 2023.</li>
-<li>Comedy and improv. 2019 to 2024. Stand-up from 2019, improv from 2020. I performed all across India, was a judge, and taught it too.</li>
-<li>First open mic. age 16.</li></ul>
-<h2>Projects</h2><ul>
-<li>Mandala42. 2026. Private, local memory for AI apps.</li>
-<li>Multilingual LLM post-training. 2026. EPFL course project.</li>
-<li>DPIA Assistant. 2026. AI agents that draft GDPR impact assessments for a lawyer to review.</li>
-<li>smds. 2026. Python package for studying how language models represent concepts.</li>
-<li>Document digitisation. 2025. Turned handwritten research documents into structured data at TU Darmstadt.</li>
-<li>RAG tool at Deloitte. Search over confidential audit files, used by 1,000+ colleagues.</li></ul>
-<h2>More</h2><ul>
-<li>EPFL Entrepreneur Club. 2026. Chief of Staff.</li>
-<li>Leading a team at Deloitte. 2023.</li>
-<li>Wadhwani Foundation. 2023. Taught entrepreneurship.</li>
-<li>Ryan International School.</li>
-<li>Grew up in Greater Noida.</li>
-<li>Born in Nangal, India. 2001.</li></ul><p>Open to a Werkstudent role or internship.</p>
-</section>
-<p id="log" aria-live="polite"></p><p id="say" class="vh" aria-live="polite"></p><div id="card"></div>
-<script src="content.js" defer></script>
-<script src="points.js" defer></script>
-<script src="sound.js" defer></script>
-<script src="app.js" defer></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Vinayak Joshi | AI, software and product</title>
+    <meta name="description" content="I’m doing my master’s in computer science at TU Darmstadt. I’ve led a data science team at Deloitte and tried building my own startup. Looking for a Werkstudent job or an internship.">
+    <link rel="canonical" href="https://vinayakjoshi18.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vinayakjoshi18.github.io/">
+    <meta property="og:title" content="Vinayak Joshi: my life as a graph">
+    <meta property="og:description" content="My story from India to Germany, drawn by a small neural network that trains in your browser.">
+    <meta property="og:image" content="https://vinayakjoshi18.github.io/img/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Vinayak Joshi in front of Lake Geneva, drawn in thousands of coloured dots.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@vinayak1892">
+    <meta name="twitter:title" content="Vinayak Joshi: my life as a graph">
+    <meta name="twitter:description" content="My story from India to Germany, drawn by a small neural network that trains in your browser.">
+    <meta name="twitter:image" content="https://vinayakjoshi18.github.io/img/share.jpg">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/icon.png">
+    <link rel="preload" href="host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <script>
+      // Dark or light: the visitor's device decides, until they press the button.
+      (() => {
+        const root = document.documentElement, device = matchMedia('(prefers-color-scheme: dark)');
+        let choice = null;
+        try {
+          choice = localStorage.getItem('theme');
+        } catch (e) {} // storage can be switched off
+        function show() {
+          const dark = choice ? choice === 'dark' : device.matches;
+          root.classList.toggle('dark', dark);
+          document.querySelector('meta[name=theme-color]').content = dark ? '#081131' : '#ffffff';
+        }
+        window.flipTheme = () => {
+          const dark = !root.classList.contains('dark');
+          choice = dark === device.matches ? null : dark ? 'dark' : 'light'; // back to the device's own choice? Then follow it again.
+          try {
+            if (choice) localStorage.setItem('theme', choice);
+            else localStorage.removeItem('theme');
+          } catch (e) {}
+          show();
+        };
+        device.addEventListener('change', show);
+        show();
+      })();
+    </script>
+    <!-- ?v=2 makes sure that nobody mixes these files with older ones from their browser's memory -->
+    <link rel="stylesheet" href="style.css?v=2">
+    <script src="content.js?v=2" defer></script>
+    <script src="points.js?v=2" defer></script>
+    <script src="dots.js?v=2" defer></script>
+    <script src="sound.js?v=2" defer></script>
+    <script src="brain.js?v=2" defer></script>
+    <script src="shared.js?v=2" defer></script>
+    <script src="graph.js?v=2" defer></script>
+    <script src="train.js?v=2" defer></script>
+    <script src="main.js?v=2" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vinayak Joshi",
+        "url": "https://vinayakjoshi18.github.io/",
+        "email": "mailto:vinayakjoshi2001@gmail.com",
+        "description": "Master’s student in computer science at TU Darmstadt.",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "TU Darmstadt" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Bennett University" },
+        "sameAs": ["https://linkedin.com/in/vinayakjoshi18", "https://github.com/vinayakjoshi18", "https://x.com/vinayak1892"]
+      }
+    </script>
+    <!-- without JavaScript, the page is a simple text -->
+    <noscript>
+      <style>
+        html, body { height: auto; overflow: auto; }
+        body { display: block; max-width: 44em; padding: 2rem; }
+        canvas, #views, #tools, #caption, #trainer, #controls, #card { display: none !important; }
+        #links { flex-wrap: wrap; padding: 0 0 3rem; }
+        #about { display: block; margin: 0; padding: 0; border: 0; }
+        #intro { margin: 1.25rem 0 1.5rem; }
+        #contact { display: inline-block; }
+        #text { position: static; width: auto; height: auto; clip-path: none; white-space: normal; }
+        h2 { margin: 2.5rem 0 0.5rem; font-size: 1.25rem; }
+        ul { margin: 0; padding-left: 1.25rem; }
+        li { margin: 0.375rem 0; }
+      </style>
+    </noscript>
+  </head>
+  <body class="graph intro">
+    <canvas id="dots" aria-hidden="true"></canvas>
+    <canvas id="graph" tabindex="0" role="application" aria-label="Graph of Vinayak Joshi’s studies and work. Left to right is time. Higher means further from his comfort zone. Use the arrow keys to move between the dots."></canvas>
+    <canvas id="train" tabindex="0" role="application" aria-label="The same graph, with a small neural network that learns the line. Use the arrow keys to move between the dots and the neurons, and Enter to switch a neuron off or on."></canvas>
+
+    <nav id="views" aria-label="Views of the graph">
+      <button type="button" data-view="face" data-text="Portrait" aria-pressed="true">Portrait</button>
+      <button type="button" data-view="line" data-text="Line" aria-pressed="false">Line</button>
+      <button type="button" data-view="curve" data-text="Curve" aria-pressed="false">Curve</button>
+      <button type="button" data-view="over" data-text="Overfit" aria-pressed="false">Overfit</button>
+      <button type="button" data-view="net" data-text="Network" aria-pressed="false">Network</button>
+      <button type="button" data-view="train" data-text="Train" aria-pressed="false">Train</button>
+      <button type="button" id="pause" aria-label="Pause"><i></i></button>
+    </nav>
+    <nav id="links" aria-label="Links">
+      <a id="resume" href="Vinayak_Joshi_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a id="linkedin" href="https://linkedin.com/in/vinayakjoshi18" target="_blank" rel="noopener">LinkedIn</a>
+      <a id="github" href="https://github.com/vinayakjoshi18" target="_blank" rel="noopener">GitHub</a>
+      <a id="x" href="https://x.com/vinayak1892" target="_blank" rel="noopener" aria-label="X, formerly Twitter">X</a>
+      <a id="email" href="mailto:vinayakjoshi2001@gmail.com">Email</a>
+      <span id="blog">Blog (soon)</span>
+    </nav>
+    <section id="tools" aria-label="Colours and sound">
+      <button type="button" id="theme" class="either"><span class="if-light">Dark</span><span class="if-dark">Light</span></button>
+      <button type="button" id="sound">
+        <i aria-hidden="true"><b></b><b></b><b></b></i><span class="either"><span class="if-off">Play sound</span><span class="if-on">Mute sound</span></span>
+      </button>
+    </section>
+    <div id="caption">
+      <p id="log" aria-live="polite"><b></b> <span></span></p>
+      <button type="button" id="skip">Skip intro</button>
+    </div>
+
+    <div id="stage"></div>
+    <div id="trainer">
+      <div id="plot"></div>
+      <div id="portrait"></div>
+      <div id="network"></div>
+    </div>
+    <section id="controls" aria-label="Neural network">
+      <div id="dial">
+        <span aria-hidden="true">Simpler</span>
+        <input id="size" type="range" min="0" max="4" step="1" value="2" aria-label="Size of the neural network, from simpler to more complex">
+        <span aria-hidden="true">More complex</span>
+      </div>
+      <button type="button" id="again">Train again</button>
+    </section>
+
+    <main id="about">
+      <h1 id="name">Vinayak Joshi</h1>
+      <p id="intro">I’m doing my master’s in computer science at TU Darmstadt. I’ve led a data science team at Deloitte and tried building my own startup. Now I’d like to build with a team, as a Werkstudent or an intern in AI, software or product.</p>
+      <a id="contact" href="mailto:vinayakjoshi2001@gmail.com">Get in touch</a>
+    </main>
+
+    <!-- The graph as plain text, for search engines and for visitors without JavaScript. With JavaScript, main.js writes it from content.js. -->
+    <section id="text" class="unseen" aria-label="My story as text">
+      <h2>Studies</h2>
+      <ul>
+        <li>EPFL. Exchange semester. Lausanne, Switzerland, spring 2026, on an Erasmus+ merit scholarship.</li>
+        <li>TU Darmstadt. Master’s in Computer Science, now. I moved to Germany for it in October 2024.</li>
+        <li>Bennett University. Bachelor of Engineering, Computer Science. Near New Delhi, 2019 to 2023.</li>
+      </ul>
+      <h2>Work</h2>
+      <ul>
+        <li>Küchentakt. My startup, 2026. Co-founder, August to November 2026. We forecast demand for large kitchens, to cut food waste and costs.</li>
+        <li>Teaching assistant. UKP Lab, TU Darmstadt, 2025 to 2026. Introduction to Large Language Models, for 800+ students.</li>
+        <li>Graduate researcher. TU Darmstadt, 2025 to 2026. Applied LLM systems, Chair of Technology and Innovation Management.</li>
+        <li>Deloitte. Data science, 2022 to 2024. Audit Innovation Centre, New Delhi. Joined as an intern, left as Senior Executive in data science. Led a team of 7.</li>
+        <li>LG Electronics. 2021. Data science intern.</li>
+      </ul>
+      <h2>On stage</h2>
+      <ul>
+        <li>Taught improv in Kanpur. 2023.</li>
+        <li>Comedy and improv. 2019 to 2024. Stand-up from 2019, improv from 2020. I performed all across India, was a judge, and taught it too.</li>
+        <li>First open mic. age 16.</li>
+      </ul>
+      <h2>Projects</h2>
+      <ul>
+        <li>Mandala42. 2026. Private, local memory for AI apps.</li>
+        <li>Multilingual LLM post-training. 2026. EPFL course project.</li>
+        <li>DPIA Assistant. 2026. AI agents that draft GDPR impact assessments for a lawyer to review.</li>
+        <li>smds. 2026. Python package for studying how language models represent concepts.</li>
+        <li>Document digitisation. 2025. Turned handwritten research documents into structured data at TU Darmstadt.</li>
+        <li>RAG tool at Deloitte. Search over confidential audit files, used by 1,000+ colleagues.</li>
+      </ul>
+      <h2>More</h2>
+      <ul>
+        <li>EPFL Entrepreneur Club. 2026. Chief of Staff.</li>
+        <li>Leading a team at Deloitte. 2023.</li>
+        <li>Wadhwani Foundation. 2023. Taught entrepreneurship.</li>
+        <li>Ryan International School.</li>
+        <li>Grew up in Greater Noida.</li>
+        <li>Born in Nangal, India. 2001.</li>
+      </ul>
+      <p>Open to a Werkstudent job or an internship.</p>
+    </section>
+    <p id="say" class="unseen" aria-live="polite"></p>
+    <div id="card"></div>
+  </body>
 </html>
